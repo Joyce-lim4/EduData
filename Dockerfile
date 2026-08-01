@@ -1,5 +1,13 @@
 FROM node:22-alpine
+
 WORKDIR /app
-COPY ..
-EXPOSE 300
-CMD ["node","server.js"]
+
+COPY package.json .
+
+COPY Server.js .
+
+RUN npm install
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
